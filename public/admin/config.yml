@@ -55,6 +55,7 @@ collections:
         name: "categoria"
         widget: "select"
         options:
+          - { label: "Kits y regalos", value: "kits" }
           - { label: "Velas aromáticas", value: "velas-aromaticas" }
           - { label: "Bebidas frías", value: "bebidas-frias" }
           - { label: "Postres", value: "postres" }

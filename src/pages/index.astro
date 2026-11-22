@@ -5,6 +5,12 @@ import { getCollection } from 'astro:content';
 const allProductos = await getCollection('productos');
 const destacados = allProductos.filter((p) => p.data.disponible !== false && p.data.destacado);
 
+// Banner de temporada. Se busca por slug y se respeta "disponible": cuando pase la
+// época basta con desmarcarlo en /admin y el banner desaparece solo, sin tocar codigo.
+const kitTemporada = allProductos.find(
+  (p) => p.slug === 'ritual-inefable' && p.data.disponible !== false && p.data.imagen
+);
+
 const formatPrecio = (n: number) => n.toLocaleString('es-CO');
 ---
 
@@ -49,6 +55,42 @@ const formatPrecio = (n: number) => n.toLocaleString('es-CO');
     </div>
   </section>
 
+  <!-- TEMPORADA (banner de fin de año) -->
+  {kitTemporada && (
+    <section class="temporada">
+      <div class="container">
+        <a class="temporada__card reveal" href={`/tienda/${kitTemporada.slug}/`}>
+          <div class="temporada__img">
+            <img
+              src={kitTemporada.data.imagen}
+              alt={kitTemporada.data.nombre}
+              width="1080"
+              height="806"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="temporada__text">
+            <span class="temporada__badge">Preventa de fin de año</span>
+            <h2>El <em>Ritual</em> Inefable</h2>
+            <p>
+              El regalo para cerrar el 2026: una experiencia para soltar, agradecer y conectar
+              con tres energías del 2027 — Amor, Salud y Prosperidad. Ideal como detalle
+              corporativo o como regalo con significado.
+            </p>
+            <ul class="temporada__lista">
+              <li>Vela artesanal Inefable ALRO</li>
+              <li>Palo santo</li>
+              <li>Set de tarjetas: Guía, Cierre 2026 y Metas 2027</li>
+              <li>Fósforos de madera y mini lápiz</li>
+            </ul>
+            <span class="btn btn-primary temporada__cta">Ver el kit</span>
+          </div>
+        </a>
+      </div>
+    </section>
+  )}
+
   <!-- HISTORIA -->
   <section id="historia" class="section-light historia">
     <div class="container historia__grid">
@@ -79,7 +121,7 @@ const formatPrecio = (n: number) => n.toLocaleString('es-CO');
       <div class="destacados__head reveal">
         <span class="kicker">Nuestras creaciones</span>
         <h2>Cada vela cuenta una historia</h2>
-        <p>Compra en línea y paga con tarjeta, PSE o efectivo. Envío gratis al norte de Bogotá.</p>
+        <p>Compra en línea y paga con tarjeta, PSE o efectivo. Entregamos en toda Bogotá y enviamos a todo el país.</p>
       </div>
       <div class="destacados__grid">
         {destacados.map((p) => (
@@ -143,7 +185,7 @@ const formatPrecio = (n: number) => n.toLocaleString('es-CO');
         <span class="kicker">Próximo evento</span>
         <h2>Taller de velas</h2>
         <p>Un espacio para ti, tu creatividad y tus sentidos. Aprende a crear tu propia vela artesanal, con materiales, snacks y kit de trabajo incluidos.</p>
-        <a href="/curso/" class="btn btn-primary">Ver fechas y reservar</a>
+        <a href="/curso/" class="btn btn-primary">Ver los talleres y reservar</a>
       </div>
       <div class="taller__img reveal">
         <video
@@ -283,6 +325,76 @@ const formatPrecio = (n: number) => n.toLocaleString('es-CO');
   .calidad__card h3 { font-size: 1.1rem; margin-bottom: 10px; }
   .calidad__card p { font-size: 0.92rem; margin: 0; }
 
+  /* TEMPORADA (banner de fin de año) */
+  /* Va suelto entre el hero y Historia a propósito: es un anuncio, no una sección del
+     relato, así que no entra en la alternancia oscura/clara del resto de la página. */
+  .temporada { padding: 48px 0 8px; }
+  .temporada__card {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 0;
+    align-items: stretch;
+    background: var(--bg-3);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    overflow: hidden;
+    text-decoration: none;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .temporada__card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px rgba(0,0,0,0.35);
+  }
+  .temporada__img { overflow: hidden; }
+  .temporada__img img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 260px;
+    object-fit: cover;
+    transition: transform .5s ease;
+  }
+  .temporada__card:hover .temporada__img img { transform: scale(1.04); }
+  .temporada__text { padding: 32px 36px; }
+  .temporada__badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(201,138,69,0.16);
+    border: 1px solid var(--accent);
+    color: var(--gold);
+    font-size: 0.72rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .temporada__text h2 { margin: 14px 0 10px; font-size: 1.8rem; color: var(--cream); }
+  .temporada__text p { margin: 0; color: var(--cream-2); font-size: 0.98rem; }
+  .temporada__lista {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 24px;
+    display: grid;
+    gap: 7px;
+  }
+  .temporada__lista li {
+    position: relative;
+    padding-left: 20px;
+    color: var(--cream-2);
+    font-size: 0.92rem;
+  }
+  .temporada__lista li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.52em;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .temporada__cta { pointer-events: none; }
+
   /* DESTACADOS (catálogo) */
   .destacados__head { max-width: 560px; margin-bottom: 48px; }
   .destacados__head p { margin-top: 12px; }
@@ -329,6 +441,10 @@ const formatPrecio = (n: number) => n.toLocaleString('es-CO');
   .taller__img img, .taller__img video { border-radius: 4px; border: 1px solid var(--line); width: 100%; height: auto; display: block; }
 
   @media (max-width: 900px) {
+    .temporada__card { grid-template-columns: 1fr; }
+    .temporada__img img { min-height: 220px; max-height: 300px; }
+    .temporada__text { padding: 26px 22px; }
+    .temporada__text h2 { font-size: 1.5rem; }
     .historia__grid { grid-template-columns: 1fr; }
     .historia__num { display: none; }
     .calidad__grid { grid-template-columns: repeat(2, 1fr); }

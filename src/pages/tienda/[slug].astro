@@ -14,7 +14,11 @@ export async function getStaticPaths() {
 const { producto, productos } = Astro.props;
 const p = producto.data;
 
+// ⚠️ Este mapa duplica la lista CATEGORIAS de tienda/index.astro y la del desplegable
+// de /admin. Al agregar una categoría hay que tocar los tres, o la migaja de pan y el
+// JSON-LD muestran el slug crudo ("kits") en vez del nombre.
 const CATEGORIA_LABEL: Record<string, string> = {
+  kits: 'Kits y regalos',
   'velas-aromaticas': 'Velas aromáticas',
   'bebidas-frias': 'Bebidas frías',
   postres: 'Postres',

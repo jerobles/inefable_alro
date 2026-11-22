@@ -7,6 +7,10 @@ const allProductos = await getCollection('productos');
 const productos = allProductos.filter((p) => p.data.disponible !== false);
 
 const CATEGORIAS = [
+  // 'kits' va primero a proposito: es la categoria de temporada y debe liderar el
+  // catalogo. Si en algun momento deja de haber kits, el grupo desaparece solo
+  // (abajo se filtran los grupos vacios).
+  { slug: 'kits', label: 'Kits y regalos' },
   { slug: 'velas-aromaticas', label: 'Velas aromáticas' },
   { slug: 'bebidas-frias', label: 'Bebidas frías' },
   { slug: 'postres', label: 'Postres' },
@@ -21,11 +25,6 @@ const grupos = CATEGORIAS.map((cat) => ({
 })).filter((g) => g.items.length > 0);
 
 const formatPrecio = (n: number) => n.toLocaleString('es-CO');
-
-// Mismo valor por defecto que netlify/functions/pago-producto.js — si se cambia la
-// variable de entorno en Netlify, hay que redesplegar para que el texto de acá y el
-// cobro real queden sincronizados.
-const envioResto = Number(import.meta.env.ENVIO_BOGOTA_RESTO_COP) || 15000;
 
 // El detalle completo de cada producto (con su propio JSON-LD) vive en /tienda/[slug].
 // Acá se deja solo un ItemList para que Google entienda que esto es un catálogo y
@@ -56,9 +55,9 @@ const listSchema = {
       <p class="kicker reveal">Cada vela cuenta una historia</p>
       <h1 class="reveal">Nuestro <em>catálogo</em></h1>
       <p class="tienda-hero__sub reveal">
-        Envío gratis al norte de Bogotá, {formatPrecio(envioResto)} COP al resto de la ciudad — paga en línea
-        al hacer tu pedido. A nivel nacional arma tu pedido igual y te escribimos por WhatsApp para
-        coordinar el envío con la transportadora.
+        Entrega a domicilio en toda Bogotá — el valor del envío lo ves antes de pagar, al elegir tu
+        localidad. Paga en línea al hacer tu pedido. A nivel nacional arma tu pedido igual y te
+        escribimos por WhatsApp para coordinar el envío con la transportadora.
       </p>
     </div>
   </section>
