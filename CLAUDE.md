@@ -122,6 +122,20 @@ Proyecto compila sin errores (`npm run build`) y **ya está desplegado y en vivo
 
 ## Pendiente / próximos pasos
 
+0.B. **✅ TEMPORADA DE FIN DE AÑO (2026-11-22, en vivo).** El 7 de diciembre es **el Día de las Velitas**, la fecha del año para una marca de velas en Colombia, y el sitio no la estaba trabajando.
+   - **Producto nuevo: "El Ritual Inefable"** (`src/content/productos/ritual-inefable.md`), kit de cierre de año: vela + palo santo + set de tarjetas (Guía, Cierre 2026, Metas 2027) + fósforos y mini lápiz. La info salió de la publicación de Instagram de la preventa (`/p/DfXVZGINEAn/`).
+     - ⚠️ **Queda SIN precio (por cotización)**: la preventa no publicó uno. Mientras siga así **no se puede comprar en línea**, solo escribir. Ponerle precio es agregar `precio:` a la variante, una línea.
+   - **Categoría nueva `kits` ("Kits y regalos")**, **primera** en `/tienda` para que lidere el catálogo en temporada. El grupo desaparece solo si no hay productos en ella.
+     - ⚠️ **La lista de categorías está DUPLICADA en tres archivos**: `CATEGORIAS` en `tienda/index.astro`, `CATEGORIA_LABEL` en `tienda/[slug].astro` y el desplegable de `public/admin/config.yml`. Al agregar una hay que tocar los tres, o la migaja de pan y el JSON-LD muestran el slug crudo (`kits`). Mordió el 2026-11-22.
+   - **Banner de temporada en el inicio**, justo debajo del hero (`.temporada` en `index.astro`). Va **suelto, como anuncio, NO como sección**: las secciones del inicio alternan oscura/clara y meter una ahí rompía el ritmo en algún punto.
+     - Se busca por slug (`ritual-inefable`) y respeta `disponible`: **para retirarlo se desmarca el producto en `/admin`** y el banner desaparece solo.
+     - La fecha "hasta el 23 de diciembre" está **escrita a mano a propósito**. Una expiración automática solo se evaluaría en el despliegue, así que si nadie publica nada después del 23 el banner seguiría anunciando un plazo vencido: sería magia que no dispara.
+     - **El kit va hasta el 23, no hasta el 7**: es un ritual de cierre de año, no un producto del Día de las Velitas. Decisión del usuario.
+   - **Post del blog** `dia-de-las-velitas.md`, con 8 productos reales enlazados y **verificados uno por uno contra el sitio generado** (`dist/<ruta>/index.html`) antes de publicar — justo lo que faltó cuando un post citó "Sempiterna" y "Rosa Sola", que no existían.
+   - ⚠️ **Lección que vale más que el resto: una regla de negocio cambiada deja promesas viejas regadas por el sitio.** El rediseño de entrega de octubre (ver 0.0) decidió **no anunciar cuál zona es gratis**, pero el texto viejo sobrevivió **mes y medio** en dos lugares: el inicio decía *"Envío gratis al norte de Bogotá"* y `/tienda` lo repetía con la tarifa. Además ya eran **falsos**: gratis es solo Usaquén. El daño real: alguien lo leía en la portada, elegía Suba creyendo que es "el norte" y le cobraban $15.000 al pagar.
+     - **Al cambiar una regla de precio, envío o disponibilidad, buscar la promesa vieja en TODO el sitio** (`grep -rn "gratis" src/pages/`), no solo en el archivo que la implementa.
+   - De paso: el CTA del inicio decía *"Ver fechas y reservar"* y los talleres ya no tienen fechas (ver 0.A); y `envioResto` quedó sin uso en `/tienda` y se eliminó.
+
 0.A. **✅ TALLERES DE DISPONIBILIDAD PERMANENTE — LA FECHA PASÓ A SER OPCIONAL (2026-11-08, en vivo).**
    - **Qué cambió el modelo:** la colección **exigía** una fecha y `/curso` escondía solos los vencidos. Eso servía para "convocatoria con día fijo". Los talleres nuevos se agendan **cuando el cliente quiera**, así que no hay fecha que poner, y ponerle una inventada habría mostrado ese día en la tarjeta **como si fuera EL día del taller**, además de darle a Google un dato falso que caduca solo.
    - **Cómo quedó:** `fecha` es `z.date().optional()`. Un taller sin fecha nunca se vence (solo se oculta con `activo: false`); los que **sí** tienen fecha se ordenan **primero**, porque tienen cupo y caducan. La tarjeta muestra **"Agenda tu fecha"** en vez de un día. Las dos clases conviven, no se perdió nada.
