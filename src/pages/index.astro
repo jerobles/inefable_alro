@@ -85,6 +85,7 @@ const formatPrecio = (n: number) => n.toLocaleString('es-CO');
               <li>Fósforos de madera y mini lápiz</li>
             </ul>
             <span class="btn btn-primary temporada__cta">Ver el kit</span>
+            <p class="temporada__plazo">Preventa abierta hasta el <strong>23 de diciembre</strong></p>
           </div>
         </a>
       </div>
@@ -394,6 +395,12 @@ const formatPrecio = (n: number) => n.toLocaleString('es-CO');
     background: var(--accent);
   }
   .temporada__cta { pointer-events: none; }
+  .temporada__plazo {
+    margin: 14px 0 0;
+    font-size: 0.86rem;
+    color: var(--cream-3);
+  }
+  .temporada__plazo strong { color: var(--gold); font-weight: 600; }
 
   /* DESTACADOS (catálogo) */
   .destacados__head { max-width: 560px; margin-bottom: 48px; }

@@ -51,7 +51,7 @@ El 7 de diciembre marca el comienzo de la temporada, pero también es, para much
 
 Si esa parte te interesa más que la decorativa, nuestras velas de intención están pensadas con ese propósito: [Dream Manifest](/tienda/dream-manifest/) para proyectos, [Love Activation](/tienda/love-activation/) para los vínculos y [Spirit Detox](/tienda/spirit-detox/) para soltar lo que ya no va.
 
-Y para cerrar el año con algo más estructurado, armamos [El Ritual Inefable](/tienda/ritual-inefable/): un kit con vela, palo santo y un set de tarjetas para hacer el cierre del 2026 y escribir lo que quieres del 2027. Funciona igual de bien como regalo que como algo para uno mismo.
+Y para cerrar el año con algo más estructurado, armamos [El Ritual Inefable](/tienda/ritual-inefable/): un kit con vela, palo santo y un set de tarjetas para hacer el cierre del 2026 y escribir lo que quieres del 2027. Funciona igual de bien como regalo que como algo para uno mismo, y como es un ritual de cierre de año y no algo del 7 de diciembre, la preventa sigue abierta hasta el **23 de diciembre**.
 
 ## Encarga con tiempo
 
