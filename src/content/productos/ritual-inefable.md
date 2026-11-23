@@ -6,6 +6,7 @@ detallesTecnicos: "El kit incluye: vela artesanal Inefable ALRO (el corazón del
 modoDeUso: "Busca un momento tranquilo y sin interrupciones. Enciende el palo santo y recorre el espacio para prepararlo. Enciende la vela y trabaja las tarjetas en orden: primero la Guía, luego el Cierre 2026 y por último las Metas 2027. Deja la vela encendida mientras escribes, y apágala cuando termines el ritual."
 variantes:
   - presentacion: "Kit completo"
+    precio: 40000
 imagen: "/images/productos/ritual-inefable.webp"
 destacado: false
 disponible: true

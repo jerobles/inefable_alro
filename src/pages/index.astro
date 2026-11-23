@@ -84,6 +84,9 @@ const formatPrecio = (n: number) => n.toLocaleString('es-CO');
               <li>Set de tarjetas: Guía, Cierre 2026 y Metas 2027</li>
               <li>Fósforos de madera y mini lápiz</li>
             </ul>
+            {kitTemporada.data.variantes[0]?.precio !== undefined && (
+              <p class="temporada__precio">${formatPrecio(kitTemporada.data.variantes[0].precio!)} <small>COP</small></p>
+            )}
             <span class="btn btn-primary temporada__cta">Ver el kit</span>
             <p class="temporada__plazo">Preventa abierta hasta el <strong>23 de diciembre</strong></p>
           </div>
@@ -394,6 +397,13 @@ const formatPrecio = (n: number) => n.toLocaleString('es-CO');
     border-radius: 50%;
     background: var(--accent);
   }
+  .temporada__precio {
+    margin: 0 0 18px;
+    font-family: var(--font-display, inherit);
+    font-size: 1.6rem;
+    color: var(--gold);
+  }
+  .temporada__precio small { font-size: 0.8rem; color: var(--cream-3); letter-spacing: .06em; }
   .temporada__cta { pointer-events: none; }
   .temporada__plazo {
     margin: 14px 0 0;
