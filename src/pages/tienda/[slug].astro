@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import AgregarCarrito from '../../components/AgregarCarrito.astro';
 import { getCollection } from 'astro:content';
+import { precioUnicoDeVariantes } from '../../lib/variantes';
 
 export async function getStaticPaths() {
   const productos = (await getCollection('productos')).filter((p) => p.data.disponible !== false);
@@ -31,6 +32,7 @@ const formatPrecio = (n: number) => n.toLocaleString('es-CO');
 
 const preciosConValor = p.variantes.filter((v) => v.precio !== undefined).map((v) => v.precio as number);
 const desde = preciosConValor.length > 0 ? Math.min(...preciosConValor) : undefined;
+const precioUnico = precioUnicoDeVariantes(p.variantes);
 
 // Otros productos de la misma categoría, para seguir navegando sin volver atrás.
 const relacionados = productos
@@ -90,7 +92,11 @@ const descripcionSeo = `${p.descripcion}${p.notasOlfativas ? ` Notas: ${p.notasO
           <span class="kicker">{CATEGORIA_LABEL[p.categoria] ?? p.categoria}</span>
           <h1>{p.nombre}</h1>
           {desde !== undefined && (
-            <p class="producto__desde">Desde <strong>${formatPrecio(desde)}</strong> COP</p>
+            <p class="producto__desde">
+              {/* "Desde" solo cuando hay de verdad un rango: si todas las opciones valen
+                  igual, anunciar un "desde" hace esperar que alguna salga más barata. */}
+              {precioUnico === undefined && 'Desde '}<strong>${formatPrecio(desde)}</strong> COP
+            </p>
           )}
           <p class="producto__desc">{p.descripcion}</p>
 
@@ -103,14 +109,25 @@ const descripcionSeo = `${p.descripcion}${p.notasOlfativas ? ` Notas: ${p.notasO
 
           <div class="producto__bloque">
             <h2>Presentaciones</h2>
-            <ul class="producto__precios">
-              {p.variantes.map((v) => (
+            {precioUnico !== undefined ? (
+              // Todas valen lo mismo: repetir el precio 17 veces no informa nada, y el
+              // desplegable de aquí abajo ya las muestra todas para elegir.
+              <ul class="producto__precios">
                 <li>
-                  <span>{v.presentacion}</span>
-                  <span>{v.precio !== undefined ? `$${formatPrecio(v.precio)} COP` : 'Por cotización'}</span>
+                  <span>{p.variantes.length} opciones a elegir</span>
+                  <span>${formatPrecio(precioUnico)} COP</span>
                 </li>
-              ))}
-            </ul>
+              </ul>
+            ) : (
+              <ul class="producto__precios">
+                {p.variantes.map((v) => (
+                  <li>
+                    <span>{v.presentacion}</span>
+                    <span>{v.precio !== undefined ? `$${formatPrecio(v.precio)} COP` : 'Por cotización'}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
 
           <AgregarCarrito producto={producto} />

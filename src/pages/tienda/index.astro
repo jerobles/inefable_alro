@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import WhatsAppBanner from '../../components/WhatsAppBanner.astro';
 import { getCollection } from 'astro:content';
+import { precioUnicoDeVariantes } from '../../lib/variantes';
 
 const allProductos = await getCollection('productos');
 const productos = allProductos.filter((p) => p.data.disponible !== false);
@@ -84,7 +85,12 @@ const listSchema = {
                 <p class="prod-card__desc">{p.data.descripcion}</p>
                 {p.data.notasOlfativas && <p class="prod-card__notas"><strong>Notas:</strong> {p.data.notasOlfativas}</p>}
                 <ul class="prod-card__precios">
-                  {p.data.variantes.map((v) => (
+                  {precioUnicoDeVariantes(p.data.variantes) !== undefined ? (
+                    <li>
+                      <span>{p.data.variantes.length} opciones a elegir</span>
+                      <span>${formatPrecio(precioUnicoDeVariantes(p.data.variantes)!)} COP</span>
+                    </li>
+                  ) : p.data.variantes.map((v) => (
                     <li>
                       <span>{v.presentacion}</span>
                       <span>{v.precio !== undefined ? `$${formatPrecio(v.precio)} COP` : 'Por cotización'}</span>
