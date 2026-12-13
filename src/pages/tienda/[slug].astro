@@ -53,15 +53,18 @@ const productSchema = {
       price: String(v.precio),
       priceCurrency: 'COP',
       availability: 'https://schema.org/InStock',
-      url: new URL(`/tienda/${producto.slug}`, Astro.site).href,
+      url: new URL(`/tienda/${producto.slug}/`, Astro.site).href,
     })),
 };
 
+// Google exige precio (o reseñas) en todo "Product". Los productos por cotización no
+// tienen ninguno, así que no declaran datos de producto: Search Console los marcaba
+// como "elemento no válido". No inventar un precio para taparlo.
 const descripcionSeo = `${p.descripcion}${p.notasOlfativas ? ` Notas: ${p.notasOlfativas}` : ''}`.slice(0, 300);
 ---
 
 <Layout title={p.nombre} description={descripcionSeo} image={p.imagen}>
-  <script type="application/ld+json" set:html={JSON.stringify(productSchema)} />
+  {desde !== undefined && <script type="application/ld+json" set:html={JSON.stringify(productSchema)} />}
 
   <section class="producto">
     <div class="container">

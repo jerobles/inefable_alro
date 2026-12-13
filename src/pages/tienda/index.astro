@@ -37,7 +37,7 @@ const listSchema = {
   itemListElement: productos.map((p, i) => ({
     '@type': 'ListItem',
     position: i + 1,
-    url: new URL(`/tienda/${p.slug}`, Astro.site).href,
+    url: new URL(`/tienda/${p.slug}/`, Astro.site).href,
     name: p.data.nombre,
   })),
 };
