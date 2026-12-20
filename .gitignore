@@ -10,3 +10,7 @@ netlify/functions/data/
 # Miniaturas JPG para los correos, generadas en cada build por
 # scripts/generar-miniaturas-correo.mjs (las fotos reales sí están en git)
 public/images/productos/correo/
+
+# Lista de productos para Google Merchant Center, generada en cada build por
+# scripts/generar-feed-google.mjs
+public/feed-google.tsv
