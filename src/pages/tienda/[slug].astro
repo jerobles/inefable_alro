@@ -39,6 +39,31 @@ const relacionados = productos
   .filter((otro) => otro.data.categoria === p.categoria && otro.slug !== producto.slug)
   .slice(0, 4);
 
+// Envío y devoluciones que Google pide en cada oferta. Tienen que decir lo mismo que
+// /terminos y que la configuración de Merchant Center: tarifa fija de Bogotá (cuál
+// localidad es gratis NO se anuncia), 2 a 4 días hábiles, 7 días calendario de
+// retracto (los 5 hábiles) y el envío de vuelta lo paga el cliente. Si cambia algo
+// en los términos, cambiar acá también.
+const tarifaEnvio = Number(process.env.ENVIO_BOGOTA_RESTO_COP ?? 15000);
+const dias = (min: number, max: number) => ({ '@type': 'QuantitativeValue', minValue: min, maxValue: max, unitCode: 'DAY' });
+
+const shippingDetails = {
+  '@type': 'OfferShippingDetails',
+  shippingRate: { '@type': 'MonetaryAmount', value: tarifaEnvio, currency: 'COP' },
+  shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'CO' },
+  deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: dias(1, 2), transitTime: dias(1, 2) },
+};
+
+const hasMerchantReturnPolicy = {
+  '@type': 'MerchantReturnPolicy',
+  applicableCountry: 'CO',
+  returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+  merchantReturnDays: 7,
+  returnMethod: 'https://schema.org/ReturnByMail',
+  returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
+  merchantReturnLink: new URL('/terminos/', Astro.site).href,
+};
+
 const productSchema = {
   '@context': 'https://schema.org',
   '@type': 'Product',
@@ -56,6 +81,8 @@ const productSchema = {
       priceCurrency: 'COP',
       availability: 'https://schema.org/InStock',
       url: new URL(`/tienda/${producto.slug}/`, Astro.site).href,
+      shippingDetails,
+      hasMerchantReturnPolicy,
     })),
 };
 
